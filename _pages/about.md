@@ -16,10 +16,12 @@ feature_row:
     alt: "Kat in hot pink platform boots and her PhD graduation gown."
     title: "Astrophysicist"
     excerpt: ""
-  - image_path: /assets/images/Kat_SKALA.jpg
+  - image_path: /assets/images/Kat_SKALA.jpeg
     alt: "Kat excited in front of an SKA-Low antenna"
-  - image_path: /assets/images/Kat_ASKAP.jpg
+    title: "Science Communicator" 
+  - image_path: /assets/images/Kat_ASKAP.jpeg
     alt: "Kat excited in front of an ASKAP dish" 
+    title: "Activist"
 ---
 
 {% include feature_row id="intro" type="center" %}
