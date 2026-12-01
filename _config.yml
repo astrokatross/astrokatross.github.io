@@ -253,7 +253,6 @@ atom_feed:
 include:
   - .htaccess
   - _pages
-  - _publications
 
 exclude:
   - "*.sublime-project"
@@ -341,7 +340,6 @@ collections:
     output: true
     permalink: /publication/:path/
 
-collections:
   talks:
     output: true
     permalink: /talks/:path/
