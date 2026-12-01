@@ -27,12 +27,12 @@ direction: "ltr"
 
 title: "Dr Kat Ross"
 title_separator: "|"
-subtitle: "Astrophysicist | Science Communicator | Advocate"
+subtitle: "Astrophysicist | Science Communicator | Activist"
 
 name: "Dr Kat Ross"
 
 description: >-
-  Dr Kat Ross is an astrophysicist, science communicator and advocate
+  Dr Kat Ross is an astrophysicist, science communicator and activist
   based in Perth, Western Australia.
 
 url: "https://astrokatross.github.io"
@@ -341,6 +341,11 @@ collections:
     output: true
     permalink: /publication/:path/
 
+collections:
+  talks:
+    output: true
+    permalink: /talks/:path/
+
 # ----------------------------------------------------------------------------
 # Pagination
 # ----------------------------------------------------------------------------
@@ -449,6 +454,17 @@ defaults:
       show_date: true
 
   # Publications
+  - scope:
+      path: ""
+      type: publications
+    values:
+      layout: single
+      author_profile: true
+      share: false
+      related: false
+
+
+  # talks
   - scope:
       path: ""
       type: publications
