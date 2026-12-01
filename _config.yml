@@ -77,9 +77,9 @@ author:
   email: "astro.katross@pm.me"
 
   links:
-    - label: "Email"
-      icon: "fas fa-fw fa-square-envelope"
-      url: "mailto:astro.katross@pm.me"
+    # - label: "Email"
+    #   icon: "fas fa-fw fa-square-envelope"
+    #   url: "mailto:astro.katross@pm.me"
 
     - label: "Website"
       icon: "fas fa-fw fa-link"
@@ -253,6 +253,8 @@ atom_feed:
 include:
   - .htaccess
   - _pages
+  - _publications
+  - _talks
 
 exclude:
   - "*.sublime-project"
