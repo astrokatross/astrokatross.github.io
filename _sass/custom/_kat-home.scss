@@ -31,3 +31,308 @@
 .kh-contact { font-style:normal; line-height:1.8; }
 @media (max-width:850px){.kh-hero-grid,.kh-two-column{grid-template-columns:1fr}.kh-card-grid{grid-template-columns:1fr}}
 @media (max-width:600px){.kh-section{padding:4rem 0}.kh-publications li{grid-template-columns:2.5rem 1fr}.kh-hero h1{font-size:clamp(2.6rem,13vw,4rem)}}
+/* ==========================================================
+   Barbie Pink Publications Carousel
+   ========================================================== */
+
+.kh-publications-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 0 5rem;
+}
+
+/* Introduction */
+
+.kh-publications-intro {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.kh-publications-intro h1 {
+  color: #4a1538;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.kh-publications-intro .kh-lead {
+  max-width: 750px;
+  margin: 0 auto;
+  color: #765367;
+}
+
+/* Horizontal carousel */
+
+.kh-publication-carousel {
+  display: flex;
+  gap: 1.5rem;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 1rem 0.5rem 2rem;
+
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.5rem;
+
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Scrollbar */
+
+.kh-publication-carousel::-webkit-scrollbar {
+  height: 10px;
+}
+
+.kh-publication-carousel::-webkit-scrollbar-track {
+  background: #ffe0ef;
+  border-radius: 20px;
+}
+
+.kh-publication-carousel::-webkit-scrollbar-thumb {
+  background: #e5007d;
+  border-radius: 20px;
+}
+
+.kh-publication-carousel::-webkit-scrollbar-thumb:hover {
+  background: #b31365;
+}
+
+/* Publication cards */
+
+.kh-publication-card {
+  flex: 0 0 clamp(280px, 34vw, 410px);
+
+  display: flex;
+  flex-direction: column;
+
+  background: #ffffff;
+
+  border: 1px solid #f2bfd8;
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  box-shadow: 0 12px 35px rgba(229, 0, 125, 0.08);
+
+  scroll-snap-align: start;
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.kh-publication-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(229, 0, 125, 0.15);
+}
+
+/* Figure area */
+
+.kh-publication-image {
+  width: 100%;
+  height: 240px;
+
+  background: #fff0f7;
+
+  overflow: hidden;
+}
+
+.kh-publication-image img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  padding: 1rem;
+}
+
+/* Placeholder figure */
+
+.kh-publication-placeholder {
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #b31365;
+  text-align: center;
+}
+
+.kh-publication-placeholder span {
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.kh-publication-placeholder p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Card text */
+
+.kh-publication-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  padding: 1.8rem;
+}
+
+.kh-publication-meta {
+  margin-bottom: 1rem;
+
+  color: #b31365;
+
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.kh-publication-content h2 {
+  margin-bottom: 1rem;
+
+  color: #4a1538;
+
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.kh-publication-description {
+  flex: 1;
+
+  color: #765367;
+
+  font-size: 0.95rem;
+  line-height: 1.65;
+
+  margin-bottom: 2rem;
+}
+
+/* Buttons */
+
+.kh-publication-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.kh-publication-actions .btn--primary {
+  background: #e5007d;
+  color: white;
+
+  border-radius: 50px;
+  padding: 0.8rem 1.4rem;
+
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.kh-publication-actions .btn--primary:hover {
+  background: #b31365;
+  color: white;
+}
+
+.kh-publication-details {
+  color: #b31365;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kh-publication-details:hover {
+  color: #e5007d;
+  text-decoration: underline;
+}
+
+/* Scrolling hint */
+
+.kh-carousel-hint {
+  margin-top: 1rem;
+
+  color: #765367;
+
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+
+  .kh-publications-page {
+    padding: 1rem 0 3rem;
+  }
+
+  .kh-publication-carousel {
+    gap: 1rem;
+  }
+
+  .kh-publication-card {
+    flex-basis: min(85vw, 340px);
+  }
+
+  .kh-publication-image {
+    height: 200px;
+  }
+
+  .kh-publication-content {
+    padding: 1.4rem;
+  }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .kh-publication-card {
+    transition: none;
+  }
+
+  .kh-publication-card:hover {
+    transform: none;
+  }
+
+  .kh-publication-carousel {
+    scroll-behavior: auto;
+  }
+
+}
+/* Barbie Pink Carousel Navigation */
+
+.kh-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.kh-carousel-arrow {
+  width: 48px;
+  height: 48px;
+
+  color: #ffffff;
+  background: #e5007d;
+
+  border: none;
+  border-radius: 50%;
+
+  font-size: 1.4rem;
+  cursor: pointer;
+
+  transition: background 160ms ease;
+}
+
+.kh-carousel-arrow:hover {
+  background: #b31365;
+}
+
+.kh-carousel-arrow:focus-visible {
+  outline: 3px solid #4a1538;
+  outline-offset: 3px;
+}
