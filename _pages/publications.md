@@ -23,13 +23,15 @@ classes: wide
   {% assign sorted_publications = site.publications | sort: "date" | reverse %}
 
 <!-- Publication carousel navigation -->
+
 <div class="kh-carousel-controls">
 
   <button
     type="button"
     class="kh-carousel-arrow"
+    id="publications-prev"
     aria-label="Scroll publications left"
-    onclick="document.querySelector('.kh-publication-carousel').scrollBy({left:-420,behavior:'smooth'})"
+    aria-controls="publications-carousel"
   >
     ←
   </button>
@@ -37,107 +39,99 @@ classes: wide
   <button
     type="button"
     class="kh-carousel-arrow"
+    id="publications-next"
     aria-label="Scroll publications right"
-    onclick="document.querySelector('.kh-publication-carousel').scrollBy({left:420,behavior:'smooth'})"
+    aria-controls="publications-carousel"
   >
     →
   </button>
 
 </div>
 
-<!-- Publication carousel -->
-<div class="kh-publication-carousel"
-     role="region"
-     aria-label="Publications carousel"
-     tabindex="0">
+
+
+<div
+  id="publications-carousel"
+  class="kh-publication-carousel"
+  role="region"
+  aria-label="Publications carousel"
+  tabindex="0"
+>
 
   {% for publication in sorted_publications %}
 
-  <!-- Your existing publication card HTML goes here -->
+  <article class="kh-publication-card">
+
+  <div class="kh-publication-image">
+
+  {% if publication.image %}
+
+  <img
+    src="{{ publication.image | relative_url }}"
+    alt="Figure from {{ publication.title | escape }}"
+    loading="lazy"
+  >
+
+  {% else %}
+
+  <div class="kh-publication-placeholder">
+    <span>✦</span>
+    <p>Research figure coming soon</p>
+  </div>
+
+  {% endif %}
+
+  </div>
+
+  <div class="kh-publication-content">
+
+  <p class="kh-publication-meta">
+
+    {{ publication.date | date: "%Y" }}
+
+    {% if publication.venue %}
+      · {{ publication.venue }}
+    {% endif %}
+
+  </p>
+
+  <h2>
+    {{ publication.title }}
+  </h2>
+
+  <p class="kh-publication-description">
+    {{ publication.excerpt | markdownify | strip_html | truncatewords: 45 }}
+  </p>
+
+  <div class="kh-publication-actions">
+
+  {% if publication.paperurl %}
+
+  <a
+    class="btn btn--primary"
+    href="{{ publication.paperurl }}"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Read paper ↗
+  </a>
+
+  {% endif %}
+
+  <a
+    class="kh-publication-details"
+    href="{{ publication.url | relative_url }}"
+  >
+    More details →
+  </a>
+
+  </div>
+
+  </div>
+
+  </article>
 
   {% endfor %}
-
-</div>
-
-  <div class="kh-publication-carousel"
-       role="region"
-       aria-label="Publications carousel"
-       tabindex="0">
-
-    {% for publication in sorted_publications %}
-
-    <article class="kh-publication-card">
-
-      <div class="kh-publication-image">
-
-        {% if publication.image %}
-
-        <img
-          src="{{ publication.image | relative_url }}"
-          alt="Figure from {{ publication.title | escape }}"
-          loading="lazy"
-        >
-
-        {% else %}
-
-        <div class="kh-publication-placeholder">
-          <span>✦</span>
-          <p>Research figure coming soon</p>
-        </div>
-
-        {% endif %}
-
-      </div>
-
-      <div class="kh-publication-content">
-
-        <p class="kh-publication-meta">
-
-          {{ publication.date | date: "%Y" }}
-
-          {% if publication.venue %}
-            · {{ publication.venue }}
-          {% endif %}
-
-        </p>
-
-        <h2>
-          {{ publication.title }}
-        </h2>
-
-        <p class="kh-publication-description">
-          {{ publication.excerpt | markdownify | strip_html | truncatewords: 45 }}
-        </p>
-
-        <div class="kh-publication-actions">
-
-          {% if publication.paperurl %}
-
-          <a
-            class="btn btn--primary"
-            href="{{ publication.paperurl }}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read paper ↗
-          </a>
-
-          {% endif %}
-
-          <a
-            class="kh-publication-details"
-            href="{{ publication.url | relative_url }}"
-          >
-            More details →
-          </a>
-
-        </div>
-
-      </div>
-
-    </article>
-
-    {% endfor %}
 
   </div>
 
@@ -146,3 +140,38 @@ classes: wide
   </p>
 
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const carousel = document.getElementById('publications-carousel');
+  const prev = document.getElementById('publications-prev');
+  const next = document.getElementById('publications-next');
+
+  if (!carousel || !prev || !next) return;
+
+  function scrollCarousel(direction) {
+
+    const card = carousel.querySelector('.kh-publication-card');
+
+    if (!card) return;
+
+    const gap = parseFloat(getComputedStyle(carousel).gap) || 0;
+    const distance = card.offsetWidth + gap;
+
+    carousel.scrollBy({
+      left: direction * distance,
+      behavior: 'smooth'
+    });
+  }
+
+  prev.addEventListener('click', function () {
+    scrollCarousel(-1);
+  });
+
+  next.addEventListener('click', function () {
+    scrollCarousel(1);
+  });
+
+});
+</script>
