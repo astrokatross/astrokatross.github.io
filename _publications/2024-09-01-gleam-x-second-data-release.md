@@ -7,7 +7,7 @@ excerpt: >-
 date: 2024-09-01
 venue: "Publications of the Astronomical Society of Australia"
 paperurl: "https://scixplorer.org/abs/2024PASA...41...54R"
-image: "/assets/images/publications/ross2024.png
+image: "/assets/images/publications/ross2024.png"
 citation: >-
     Ross, K., Hurley-Walker, N., Galvin, T. J., Venville, B., Duchesne, S. W., Morgan, J., An, T., Gürkan, G., Hancock, P. J., Heald, G., et al. (2024). "GaLactic and Extragalactic All-sky Murchison Widefield Array eXtended (GLEAM-X) survey II: Second Data Release." <i>Publications of the Astronomical Society of Australia</i>, 41, e054.
 ---

@@ -12,12 +12,10 @@ classes: wide
 
     <p class="kh-kicker">My research</p>
 
-    <h1>Publications 💖</h1>
+    <h1>Publications </h1>
 
     <p class="kh-lead">
-      A selection of my research exploring the radio Universe,
-      from twinkling galaxies to baby black holes,
-      alongside my work in science education and advocacy.
+      I study twinkling galaxies, baby black holes and am working on the next radio colour view of our sky, the GLEAM-X Survey. Read details of my publications below. 
     </p>
 
   </div>

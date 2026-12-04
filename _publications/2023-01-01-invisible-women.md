@@ -6,7 +6,7 @@ excerpt: >-
     An analysis of the representation of scientists in high school science courses
 date: 2023-01-01
 venue: "Australian Journal of Education"
-image: "/assets/images/publications/ross2023b.png
+image: "/assets/images/publications/ross2023b.png"
 paperurl: "https://doi.org/10.1177/00049441231197245"
 citation: >-
     Ross, K., Galaudage, S., Clark, T., Lowson, N., Battisti, A., Adam, H., Ross, A. K., & Sweaney, N. (2023). "Invisible women: Gender representation in high school science courses across Australia." <i>Australian Journal of Education</i>, 67(3), 231–252.
