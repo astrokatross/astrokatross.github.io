@@ -440,19 +440,6 @@ defaults:
       share: false
       related: false
 
-  # Default settings for blog posts.
-  - scope:
-      path: ""
-      type: posts
-    values:
-      layout: single
-      author_profile: true
-      read_time: true
-      comments: false
-      share: true
-      related: true
-      show_date: true
-
 # Publications
   - scope:
       path: ""
