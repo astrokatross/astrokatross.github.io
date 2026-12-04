@@ -2,41 +2,41 @@
 layout: single
 ---
 
-<div class="kh-publication-detail">
+{% if page.image %}
+<figure class="kh-publication-figure">
 
-  {% if page.image %}
-  <figure class="kh-publication-figure">
+  <img
+    src="{{ page.image | relative_url }}"
+    alt="{{ page.image_alt | default: page.title | escape }}"
+    loading="lazy"
+  >
 
-    <img
-      src="{{ page.image | relative_url }}"
-      alt="{{ page.image_alt | default: page.title | escape }}"
-    >
-
-    {% if page.image_caption %}
-    <figcaption>
-      {{ page.image_caption }}
-    </figcaption>
-    {% endif %}
-
-  </figure>
+  {% if page.image_caption %}
+  <figcaption>
+    {{ page.image_caption }}
+  </figcaption>
   {% endif %}
 
-  <div class="kh-publication-information">
+</figure>
+{% endif %}
 
-    {% if page.venue %}
-    <p class="kh-publication-meta">
-      {{ page.venue }}
-      {% if page.date %}
-        · {{ page.date | date: "%Y" }}
-      {% endif %}
-    </p>
+<div class="kh-publication-information">
+
+  {% if page.venue %}
+  <p class="kh-publication-meta">
+    {{ page.venue }}
+    {% if page.date %}
+      · {{ page.date | date: "%Y" }}
     {% endif %}
+  </p>
+  {% endif %}
 
-    <div class="kh-publication-abstract">
-      {{ content }}
-    </div>
+  <div class="kh-publication-abstract">
+    {{ content }}
+  </div>
 
-    {% if page.paperurl %}
+  {% if page.paperurl %}
+  <p>
     <a
       href="{{ page.paperurl }}"
       class="btn btn--primary"
@@ -45,14 +45,13 @@ layout: single
     >
       Read the paper ↗
     </a>
-    {% endif %}
+  </p>
+  {% endif %}
 
-    <p class="kh-publication-back">
-      <a href="{{ '/publications/' | relative_url }}">
-        ← Back to all publications
-      </a>
-    </p>
-
-  </div>
+  <p class="kh-publication-back">
+    <a href="{{ '/publications/' | relative_url }}">
+      ← Back to all publications
+    </a>
+  </p>
 
 </div>

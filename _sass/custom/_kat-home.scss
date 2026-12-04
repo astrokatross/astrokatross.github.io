@@ -431,3 +431,9 @@
   color: #e5007d;
   text-decoration: underline;
 }
+
+/* Hide updated dates on individual publication pages */
+
+.layout--publication .page__date {
+  display: none;
+}
