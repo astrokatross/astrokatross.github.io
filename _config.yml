@@ -453,13 +453,15 @@ defaults:
       related: true
       show_date: true
 
-  # Publications
+# Publications
   - scope:
       path: ""
       type: publications
     values:
-      layout: single
-      author_profile: true
+      layout: publication
+      author_profile: false
+      show_date: false
+      read_time: false
       share: false
       related: false
 

@@ -336,3 +336,98 @@
   outline: 3px solid #4a1538;
   outline-offset: 3px;
 }
+
+/* ==========================================================
+   Individual publication pages
+   ========================================================== */
+
+.kh-publication-detail {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 0 4rem;
+}
+
+/* Figure */
+
+.kh-publication-figure {
+  margin: 2rem auto 3rem;
+  padding: 1.5rem;
+
+  background: #fff0f7;
+  border: 1px solid #f2bfd8;
+  border-radius: 24px;
+
+  box-shadow: 0 12px 35px rgba(229, 0, 125, 0.08);
+}
+
+.kh-publication-figure img {
+  display: block;
+  width: 100%;
+  max-height: 600px;
+
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.kh-publication-figure figcaption {
+  margin-top: 1.25rem;
+
+  color: #765367;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Publication information */
+
+.kh-publication-information {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.kh-publication-information .kh-publication-meta {
+  color: #b31365;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Abstract / description */
+
+.kh-publication-abstract {
+  margin: 2rem 0;
+  color: #351526;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Buttons */
+
+.kh-publication-information .btn--primary {
+  background: #e5007d;
+  color: #ffffff;
+  border-radius: 50px;
+  padding: 0.9rem 1.8rem;
+}
+
+.kh-publication-information .btn--primary:hover {
+  background: #b31365;
+}
+
+/* Back link */
+
+.kh-publication-back {
+  margin-top: 2.5rem;
+}
+
+.kh-publication-back a {
+  color: #b31365;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kh-publication-back a:hover {
+  color: #e5007d;
+  text-decoration: underline;
+}

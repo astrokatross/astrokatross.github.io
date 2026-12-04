@@ -1,0 +1,58 @@
+---
+layout: single
+---
+
+<div class="kh-publication-detail">
+
+  {% if page.image %}
+  <figure class="kh-publication-figure">
+
+    <img
+      src="{{ page.image | relative_url }}"
+      alt="{{ page.image_alt | default: page.title | escape }}"
+    >
+
+    {% if page.image_caption %}
+    <figcaption>
+      {{ page.image_caption }}
+    </figcaption>
+    {% endif %}
+
+  </figure>
+  {% endif %}
+
+  <div class="kh-publication-information">
+
+    {% if page.venue %}
+    <p class="kh-publication-meta">
+      {{ page.venue }}
+      {% if page.date %}
+        · {{ page.date | date: "%Y" }}
+      {% endif %}
+    </p>
+    {% endif %}
+
+    <div class="kh-publication-abstract">
+      {{ content }}
+    </div>
+
+    {% if page.paperurl %}
+    <a
+      href="{{ page.paperurl }}"
+      class="btn btn--primary"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Read the paper ↗
+    </a>
+    {% endif %}
+
+    <p class="kh-publication-back">
+      <a href="{{ '/publications/' | relative_url }}">
+        ← Back to all publications
+      </a>
+    </p>
+
+  </div>
+
+</div>
