@@ -437,3 +437,105 @@
 .layout--publication .page__date {
   display: none;
 }
+
+/* ==========================================================
+   Full-width Publications Layout
+   ========================================================== */
+
+.kh-wide-layout {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 5rem;
+}
+
+.kh-wide-content {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  float: none;
+}
+
+.kh-wide-header {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+}
+
+.kh-wide-header h1 {
+  color: #4a1538;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* Publication listing */
+
+.kh-publications-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Carousel */
+
+.kh-publications-page .kh-publication-carousel {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+
+  width: 100%;
+  max-width: 100%;
+
+  gap: 1.5rem;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 1rem 0.5rem 2rem;
+
+  scroll-snap-type: x mandatory;
+}
+
+.kh-publications-page .kh-publication-card {
+  flex: 0 0 clamp(280px, 34vw, 410px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Individual publication pages */
+
+.kh-publication-detail {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.kh-publication-figure {
+  width: 100%;
+  margin: 2rem auto 3rem;
+}
+
+.kh-publication-figure img {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.kh-publication-information {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* Mobile */
+
+@media (max-width: 680px) {
+
+  .kh-wide-layout {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .kh-publications-page .kh-publication-card {
+    flex-basis: min(85vw, 340px);
+  }
+
+}

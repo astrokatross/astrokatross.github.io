@@ -1,8 +1,7 @@
 ---
-layout: single
+layout: publications-wide
 permalink: /publications/
 author_profile: false
-classes: wide
 ---
 
 <div class="kh-publications-page">
