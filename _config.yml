@@ -447,11 +447,11 @@ defaults:
     values:
       layout: publication
       author_profile: false
+      classes: wide
       show_date: false
       read_time: false
       share: false
       related: false
-
 
   # talks
   - scope:
